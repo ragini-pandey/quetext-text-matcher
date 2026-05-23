@@ -55,11 +55,11 @@ Response:
 }
 ```
 
-- `score` — average of `strategies.exact` and `strategies.tokenOverlap`, in `[0, 1]`.
-- `strategies.exact` — character-level similarity on normalized text.
-- `strategies.tokenOverlap` — Jaccard similarity over stop-word-filtered token sets.
-- `matchedTokens` — deduplicated tokens present in both inputs (stop words excluded).
-- `processingMs` — wall-clock time for the comparison.
+- `score` - average of `strategies.exact` and `strategies.tokenOverlap`, in `[0, 1]`.
+- `strategies.exact` - character-level similarity on normalized text.
+- `strategies.tokenOverlap` - Jaccard similarity over stop-word-filtered token sets.
+- `matchedTokens` - deduplicated tokens present in both inputs (stop words excluded).
+- `processingMs` - wall-clock time for the comparison.
 
 Error responses:
 
@@ -113,7 +113,7 @@ src/
   logger.ts                 structured JSON logger (silent in tests)
   TextMatcher.ts            scoring logic
   middleware/requestId.ts   X-Request-Id propagation / generation
-  server.ts                 createApp(config) — Express factory
+  server.ts                 createApp(config) - Express factory
   index.ts                  entrypoint: loads config, listens, graceful shutdown
 ```
 
@@ -122,9 +122,9 @@ src/
 1. Type-check inputs; return zeroed result on non-strings or empty/whitespace inputs.
 2. Normalize both strings: lowercase, strip non-letter/non-digit characters, collapse whitespace.
 3. If normalized strings are equal, short-circuit to `score: 1.0`.
-4. Compute `strategies.exact` — Levenshtein ratio for short inputs, char n-gram (shingle)
+4. Compute `strategies.exact` - Levenshtein ratio for short inputs, char n-gram (shingle)
    Jaccard for longer inputs. See **Tradeoffs** below.
-5. Compute `strategies.tokenOverlap` — Jaccard similarity over stop-word-filtered token sets.
+5. Compute `strategies.tokenOverlap` - Jaccard similarity over stop-word-filtered token sets.
 6. `score = (exact + tokenOverlap) / 2`. Return with deduplicated `matchedTokens`.
 
 Express middleware order: `requestId` → `helmet` → `cors` → `rate limit` → `express.json`
@@ -152,7 +152,7 @@ Express middleware order: `requestId` → `helmet` → `cors` → `rate limit` �
 - Single-instance deployment is assumed (in-memory rate limiter).
 - HTTPS is terminated upstream. Helmet sets HSTS, but it only takes effect over
   HTTPS.
-- Non-browser callers (no `Origin` header — curl, server-to-server) are allowed
+- Non-browser callers (no `Origin` header - curl, server-to-server) are allowed
   through CORS. Only browser cross-origin requests are gated by `CORS_ORIGIN`.
 - Inputs are expected to be human-language text. The stop-word list is
   English-only.
@@ -176,7 +176,7 @@ Express middleware order: `requestId` → `helmet` → `cors` → `rate limit` �
   infra, fast, predictable for single-instance deploys. *For multi-instance
   setups, swap in a shared store (Redis / Memcached).*
 
-- **Strict CORS by default** — empty allowlist denies all cross-origin browser
+- **Strict CORS by default** - empty allowlist denies all cross-origin browser
   requests. Safer default at the cost of an explicit configuration step in
   production. *Set `CORS_ORIGIN` before serving browser traffic.*
 
@@ -209,7 +209,7 @@ Express middleware order: `requestId` → `helmet` → `cors` → `rate limit` �
 - JSON body limit + per-field length cap
 - Type-guarded request bodies; never trust client types
 - Request-ID propagation / generation (`X-Request-Id`)
-- Centralized error handler — never leaks stack traces or internal messages
+- Centralized error handler - never leaks stack traces or internal messages
 - Structured JSON logging
 - Graceful shutdown on `SIGTERM` / `SIGINT`
 - Strict TypeScript (`strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`)
