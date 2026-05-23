@@ -70,7 +70,7 @@ export const createApp = (config: Config): Express => {
     legacyHeaders: false,
     skip: (req) => req.path === '/health',
     handler: (req, res) => {
-      res.status(429).json({ error: 'rate_limited', requestId: req.id });
+      res.status(429).json({ error: ERROR_CODES.RATE_LIMITED, requestId: req.id });
     },
   });
   app.use(limiter);

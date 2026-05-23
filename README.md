@@ -45,10 +45,10 @@ Response:
 
 ```json
 {
-  "score": 0.91,
+  "score": 0.84,
   "strategies": {
     "exact": 0.93,
-    "tokenOverlap": 0.88
+    "tokenOverlap": 0.75
   },
   "matchedTokens": ["quick", "brown", "fox", "over", "lazy", "dog"],
   "processingMs": 0.42
