@@ -160,4 +160,29 @@ describe('TextMatcher', () => {
       }
     });
   });
+
+  describe('non-string inputs', () => {
+    it('returns score 0 for null source', () => {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      expect(matcher.compare(null as any, 'hello').score).toBe(0);
+    });
+
+    it('returns score 0 for undefined candidate', () => {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      expect(matcher.compare('hello', undefined as any).score).toBe(0);
+    });
+
+    it('returns score 0 for numeric inputs', () => {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      expect(matcher.compare(42 as any, 42 as any).score).toBe(0);
+    });
+  });
+
+  describe('custom shingle size', () => {
+    it('accepts a custom shingle size and still scores identical inputs as 1.0', () => {
+      const m = new TextMatcher({ shingleSize: 3, shortExactThreshold: 0 });
+      const s = 'the quick brown fox';
+      expect(m.compare(s, s).score).toBe(1.0);
+    });
+  });
 });
