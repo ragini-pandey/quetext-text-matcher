@@ -32,6 +32,15 @@ describe('Express server', () => {
     });
   });
 
+  describe('GET /version', () => {
+    it('returns 200 with a version field', async () => {
+      const res = await request(app).get('/version');
+      expect(res.status).toBe(200);
+      expect(res.headers['content-type']).toMatch(/application\/json/);
+      expect(res.body).toEqual(expect.objectContaining({ version: expect.any(String) }));
+    });
+  });
+
   describe('POST /compare', () => {
     it('returns 200 and the full MatchResult shape', async () => {
       const res = await request(app)
